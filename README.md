@@ -9,6 +9,10 @@
   Windows 桌面端 · Android 移动端 · Chrome / Edge 浏览器扩展 · 可选自建实时同步服务
 </p>
 
+<p align="center">
+  <b>简体中文</b> · <a href="README_EN.md">English</a>
+</p>
+
 > 本仓库包含 **VaultKeep 密匣** 的脱密完整源码；不想自己折腾编译的朋友，请直接前往 [Releases](https://github.com/fan20yong/VaultKeep/releases) 页面领走现成安装包。
 
 ---
