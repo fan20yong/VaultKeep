@@ -1,0 +1,32 @@
+# Build outputs
+**/build/
+**/.gradle/
+**/.kotlin/
+**/.idea/
+*.iml
+local.properties
+*.log
+
+# Compiled binaries & packages
+*.apk
+*.aab
+*.exe
+*.msi
+*.zip
+*.tar.gz
+server/syncd/bin/
+
+# Sensitive user vaults, keys, databases & secrets
+*.kdbx
+*.keyx
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+.env.*

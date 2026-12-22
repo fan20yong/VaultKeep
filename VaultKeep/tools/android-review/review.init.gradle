@@ -1,0 +1,13 @@
+// Loaded only when -I tools/android-review/review.init.gradle is requested.
+gradle.beforeProject { p ->
+    if (p.path == ':composeApp') {
+        p.pluginManager.withPlugin('com.android.application') {
+            p.androidComponents.finalizeDsl { dsl ->
+                dsl.defaultConfig.testInstrumentationRunner = 'com.vaultkeep.review.DeviceReview'
+            }
+        }
+        p.afterEvaluate {
+            p.kotlin.sourceSets.getByName('androidInstrumentedTest').kotlin.srcDir(p.rootProject.file('tools/android-review/src'))
+        }
+    }
+}

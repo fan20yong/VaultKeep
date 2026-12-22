@@ -1,0 +1,12 @@
+FROM golang:1.23-alpine AS builder
+WORKDIR /src
+ENV GOPROXY=https://goproxy.cn,direct
+ENV CGO_ENABLED=0
+COPY . .
+RUN go mod tidy && go test -v ./... && go vet ./...
+RUN go build -ldflags="-s -w" -o /out/syncd ./cmd/syncd
+RUN go build -ldflags="-s -w" -o /out/vkadmin ./cmd/vkadmin
+
+FROM scratch
+COPY --from=builder /out/syncd /syncd
+COPY --from=builder /out/vkadmin /vkadmin

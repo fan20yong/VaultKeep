@@ -1,0 +1,36 @@
+{
+    # 仅保留必要的管理与安全配置
+    admin off
+    order webdav before file_server
+}
+
+{$VAULT_DOMAIN} {
+    # 安全响应头：禁止索引、禁止嗅探、禁止嵌入
+    header {
+        X-Robots-Tag "noindex, nofollow"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "no-referrer"
+        -Server
+    }
+
+    # 仅允许访问超长随机子路径，其余所有路径一律返回 404（隐藏服务特征）
+    handle_path {$VAULT_SECRET_PATH}* {
+        basic_auth {
+            {$VAULT_BASIC_USER} {$VAULT_BASIC_PASS_HASH}
+        }
+
+        # 限制单文件大小上限 50MB，防止恶意上传撑爆 2C2G 硬盘
+        request_body {
+            max_size 50MB
+        }
+
+        webdav {
+            root /srv/vault
+        }
+    }
+
+    handle {
+        respond 404
+    }
+}

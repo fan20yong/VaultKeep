@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "VaultKeep 密匣 · 自动填充与密码保存",
+  "version": "2.2.3",
+  "description": "与桌面端 VaultKeep 密匣本地回环（127.0.0.1）两段式安全联动：脱敏候选列表 + 点击按需单条取值、自动监测登录密码保存、TOTP 2FA 填充，以及自动填充诊断与站点规则。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VaultKeep 密匣",
+    "default_icon": {
+      "16": "icons/alice-16.png",
+      "32": "icons/alice-32.png",
+      "48": "icons/alice-48.png",
+      "128": "icons/alice-128.png"
+    }
+  },
+  "commands": {
+    "quick-fill-vaultkeep": {
+      "suggested_key": {
+        "default": "Alt+Shift+L",
+        "mac": "Alt+Shift+L"
+      },
+      "description": "VaultKeep 快捷键一键填充当前网站首选账号"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/alice-16.png",
+    "32": "icons/alice-32.png",
+    "48": "icons/alice-48.png",
+    "128": "icons/alice-128.png"
+  }
+}

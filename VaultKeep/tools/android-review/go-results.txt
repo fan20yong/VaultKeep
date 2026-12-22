@@ -1,0 +1,16 @@
+?   	vaultkeep/syncd/cmd/syncd	[no test files]
+?   	vaultkeep/syncd/cmd/vkadmin	[no test files]
+?   	vaultkeep/syncd/internal/blob	[no test files]
+?   	vaultkeep/syncd/internal/events	[no test files]
+--- PASS: TestSyncdEndToEndVersioningWebsocketAndRevocation (0.55s)
+--- PASS: TestDevicesBulkPurgeScopes (0.09s)
+ok  	vaultkeep/syncd/internal/httpapi	6.995s
+--- PASS: TestReviewReceiptPopulation (0.09s)
+--- PASS: Test171WorkspaceRevokedCountMatchesPurge (0.07s)
+--- PASS: Test171VaultScopedRevokedCountMatchesPurge (0.06s)
+--- PASS: Test171PurgeRevokedDevicesByIDsIsScoped (0.06s)
+--- PASS: Test171PurgeRevokedDevicesNeverCrossWorkspace (0.06s)
+--- PASS: Test171RetainHistorySingle (0.06s)
+--- PASS: Test171RetainHistoryBulk (0.06s)
+ok  	vaultkeep/syncd/internal/store	11.286s
+?   	vaultkeep/syncd/internal/tlsutil	[no test files]

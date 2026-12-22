@@ -2,7 +2,7 @@
 
 **本地优先、端到端零知识加密的跨端密码管理器**（Windows / Android / Chrome & Edge 浏览器扩展）。
 
-> 本仓库仅发布经过校验的正式版安装文件，请前往 [Releases](https://github.com/fan20yong/VaultKeep/releases) 页面下载最新版本。
+> 本仓库包含 **VaultKeep 密匣** 的脱密完整源码（跨端客户端、浏览器扩展与自建实时同步服务端）。如需直接安装使用，请前往 [Releases](https://github.com/fan20yong/VaultKeep/releases) 页面下载预构建安装包。
 
 ---
 
@@ -29,6 +29,58 @@
 | **Windows x64** | `VaultKeep-0.1.0-Windows-Setup.exe` | 双击运行安装向导，支持自定义安装目录、开始菜单与桌面快捷方式，并支持通过系统“应用和功能”卸载（程序未签名，如遇 SmartScreen 提示请核对 SHA-256 后选择“仍要运行”）。 |
 | **Android** | `VaultKeep-0.1.0-Android.apk` | 直接在手机上安装（Debug 签名版；首次使用或换机请务必离线备份 `.kdbx` 密码库与 `.keyx` 密钥文件）。 |
 | **Chrome / Edge 扩展** | `VaultKeep-0.1.0-Browser-Extension.zip` | 解压后在浏览器扩展管理页开启「开发者模式」→「加载已解压的扩展程序」，在桌面端设置中开启本地桥接并填入配对令牌即可联动自动填充与密码保存。 |
+
+---
+
+## 仓库目录结构
+
+```text
+VaultKeep/                  # Kotlin Multiplatform + Compose Multiplatform 客户端（Windows / Android）
+├── core/                   # 跨平台核心库（KDBX 4.1 加密引擎、TOTP、多端同步、合并与安全体检）
+├── composeApp/             # Compose Multiplatform 客户端应用（Windows 桌面端 & Android 移动端）
+├── tools/                  # Windows 运行时精简打包脚本、图标生成与冒烟测试工具
+├── artwork/                # 应用图标与基础视觉素材
+└── docs/                   # 历史版本说明文档
+browser-extension/          # Chrome / Edge Manifest V3 浏览器自动填充扩展
+server/                     # 可选自建私人实时同步服务端（Go + SQLite + WebSocket）
+└── syncd/                  # syncd 服务本体、vkadmin 管理工具与部署模板
+```
+
+---
+
+## 从源码构建
+
+### 1. Windows 桌面端与 Android 客户端（`VaultKeep/`）
+
+环境要求：JDK 17+（构建 Android 需配置 Android SDK 并在本地创建 `VaultKeep/local.properties` 指定 `sdk.dir`，该文件已被 `.gitignore` 忽略）。
+
+```bash
+cd VaultKeep
+
+# 运行跨平台单元测试
+./gradlew :composeApp:desktopTest :composeApp:testDebugUnitTest
+
+# 本地运行 Windows 桌面端
+./gradlew :composeApp:run
+
+# 构建 Android Debug APK
+./gradlew :composeApp:assembleDebug
+```
+
+### 2. Chrome / Edge 浏览器扩展（`browser-extension/`）
+
+在浏览器扩展管理页开启「开发者模式」，点击「加载已解压的扩展程序」并选择 `browser-extension/` 目录即可，随后在桌面端设置中启用本地回环桥接并填入配对令牌。
+
+### 3. 自建私人实时同步服务端（`server/syncd/`）
+
+环境要求：Go 1.22+。详细部署步骤、反向代理 TLS 配置与 `vkadmin` 初始化命令请参考 [`server/syncd/README.md`](server/syncd/README.md)。
+
+```bash
+cd server/syncd
+go test ./...
+go build -o syncd ./cmd/syncd
+go build -o vkadmin ./cmd/vkadmin
+```
 
 ---
 

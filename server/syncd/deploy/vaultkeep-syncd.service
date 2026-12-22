@@ -1,0 +1,27 @@
+[Unit]
+Description=VaultKeep Private Real-Time Sync Service (Plan B - Go + SQLite + WebSocket + TLS 1.3)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=vaultsync
+Group=vaultsync
+ExecStart=/usr/local/bin/vaultkeep-syncd \
+  -listen 0.0.0.0:18443 \
+  -data-dir /opt/vaultkeep-syncd/data \
+  -public-url https://your-server.example.com:18443 \
+  -cert-hosts your-server.example.com \
+  -max-vault-mb 20
+Restart=on-failure
+RestartSec=5
+MemoryHigh=120M
+MemoryMax=160M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/vaultkeep-syncd/data
+PrivateTmp=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

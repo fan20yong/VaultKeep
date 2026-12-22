@@ -1,0 +1,36 @@
+# 面向 2C2G 服务器的极轻量零知识 WebDAV 同步容器（常驻内存约 25-40MB）
+# 使用内置 WebDAV 插件的 Caddy 镜像，零数据库、非 root、严格资源限制
+services:
+  vault-sync:
+    image: vaultkeep-caddy-webdav:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vaultkeep-sync
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    mem_limit: 128m
+    cpus: "0.5"
+    ports:
+      # 【最安全模式】如果安装了 Tailscale，请把 0.0.0.0 改为你的 Tailscale 内网 IP（如 100.x.y.z:8443:8443）
+      # 这样公网完全 0 端口暴露！
+      - "${BIND_IP:-127.0.0.1}:${SYNC_PORT:-8443}:8443"
+    environment:
+      - VAULT_DOMAIN=${VAULT_DOMAIN:-:8443}
+      - VAULT_SECRET_PATH=${VAULT_SECRET_PATH:-/v_change_this_to_long_random_path}
+      - VAULT_BASIC_USER=${VAULT_BASIC_USER:-vaultuser}
+      # 使用 `docker run --rm caddy:2 caddy hash-password --plaintext '你的32位随机密码'` 生成 bcrypt 哈希
+      - VAULT_BASIC_PASS_HASH=${VAULT_BASIC_PASS_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/vault:/srv/vault:rw
+      - ./data/caddy_data:/data:rw
+      - ./data/caddy_config:/config:rw
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid

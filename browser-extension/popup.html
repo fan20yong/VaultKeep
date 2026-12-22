@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultKeep 密匣</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img class="logo" src="icons/alice-48.png" alt="" width="32" height="32">
+      <div>
+        <div class="title">VaultKeep 密匣</div>
+        <div class="subtitle" id="status-text">正在检测桌面端连接…</div>
+      </div>
+    </div>
+    <button id="toggle-settings" class="icon-btn" title="配对设置">⚙️</button>
+  </header>
+
+  <section id="settings-panel" class="card hidden">
+    <div class="section-title">桌面端本地桥接配对（127.0.0.1）</div>
+    <label class="field-label" for="input-port">桥接端口</label>
+    <input id="input-port" type="number" value="19443" class="input" />
+    <label class="field-label" for="input-token">32 位配对令牌（从 VaultKeep 桌面端「设置」复制）</label>
+    <input id="input-token" type="password" placeholder="粘贴桌面端配对令牌" class="input" />
+    <div class="row-gap">
+      <button id="btn-save-config" class="btn primary">保存并测试连接</button>
+    </div>
+    <div id="config-msg" class="hint"></div>
+  </section>
+
+  <section id="pending-panel" class="card pending hidden">
+    <div class="section-title">待确认的登录信息</div>
+    <div id="pending-info" class="meta"></div>
+    <div class="row-gap">
+      <button id="btn-save-pending" class="btn primary">加密保存到密码库</button>
+      <button id="btn-dismiss-pending" class="btn secondary">忽略</button>
+    </div>
+  </section>
+
+  <main id="matches-section">
+    <div class="site-bar">
+      <span class="site-label">当前网站：<span id="current-host">-</span></span>
+      <button id="toggle-diagnose" class="link-btn" title="查看自动填充诊断与网站规则">
+        诊断 / 规则
+      </button>
+    </div>
+
+    <section id="diagnose-panel" class="card diagnose hidden">
+      <div class="diag-head">
+        <span class="diag-title">自动填充诊断</span>
+        <span id="diag-summary" class="diag-summary"></span>
+      </div>
+      <ul id="diag-checks" class="diag-checks"></ul>
+      <div class="rules-block">
+        <div class="section-title small">本站点规则</div>
+        <label class="check-row">
+          <input id="rule-never-prompt" type="checkbox" />
+          <span>永不提示保存</span>
+        </label>
+        <label class="check-row">
+          <input id="rule-manual-only" type="checkbox" />
+          <span>仅手动填充（禁用快捷键直填）</span>
+        </label>
+        <label class="check-row">
+          <input id="rule-disable-autofill" type="checkbox" />
+          <span>禁止此网站自动填充</span>
+        </label>
+        <div class="row-gap">
+          <button id="btn-save-rule" class="btn primary">保存规则</button>
+        </div>
+        <div id="rule-msg" class="hint"></div>
+      </div>
+    </section>
+
+    <div id="matches-list" class="list"></div>
+    <div id="empty-state" class="empty hidden">当前网站暂无匹配账号</div>
+  </main>
+
+  <footer class="shortcut-hint">快捷键 Alt+Shift+L 可直接填充当前网站首选账号</footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
